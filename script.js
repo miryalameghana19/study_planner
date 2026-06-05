@@ -1,77 +1,6 @@
-// let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-// displayTasks();
-
-// function addTask(){
-
-//     let taskInput = document.getElementById("taskInput");
-
-//     let task = taskInput.value;
-
-//     if(task === ""){
-//         alert("Enter a task");
-//         return;
-//     }
-
-//     let deadline = document.getElementById("dateInput").value;
-
-// tasks.push({
-//     task: task,
-//     deadline: deadline
-// });
-
-//     localStorage.setItem(
-//         "tasks",
-//         JSON.stringify(tasks)
-//     );
-
-//     taskInput.value = "";
-
-//     displayTasks();
-// }
-
-// function displayTasks(){
-
-//     let taskList =
-//         document.getElementById("taskList");
-
-//     taskList.innerHTML = "";
-
-//     tasks.forEach((task,index)=>{
-
-//         let li =
-//             document.createElement("li");
-
-//         li.innerHTML =
-//             `${task.task} - Deadline: ${task.deadline}
-//              <button onclick="deleteTask(${index})">
-//              Delete
-//              </button>`;
-
-//         taskList.appendChild(li);
-//     });
-// }
-
-// function deleteTask(index){
-
-//     tasks.splice(index,1);
-
-//     localStorage.setItem(
-//         "tasks",
-//         JSON.stringify(tasks)
-//     );
-
-//     displayTasks();
-// }
-// function toggleDarkMode() {
-//     document.body.classList.toggle("dark");
-// }
-// Load tasks from Local Storage
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-// Display tasks when page loads
 displayTasks();
-
 // Add Task
 function addTask() {
 
@@ -99,7 +28,6 @@ function addTask() {
 
     displayTasks();
 }
-
 // Display Tasks
 function displayTasks() {
 
@@ -119,7 +47,7 @@ function displayTasks() {
 
         li.innerHTML = `
             <strong>${taskObj.task}</strong><br>
-            📅 Deadline: ${taskObj.deadline || "Not Set"}<br><br>
+            Deadline: ${taskObj.deadline || "Not Set"}<br><br>
 
             <button onclick="completeTask(${index})">
                 ${taskObj.completed ? "Completed ✓" : "Done"}
